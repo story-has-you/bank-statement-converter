@@ -4,8 +4,16 @@ import { cache } from "react";
 import { conversionLimits } from "@/config/conversion";
 import { conversionPages, type ConversionPageId } from "@/config/conversion-pages";
 import { freeQuotaConfig } from "@/config/plans";
+import { getPublicContentCheckedOn } from "@/config/public-pages";
 import type { AppLocale } from "@/i18n/routing";
 import { getGeoContent } from "@/lib/geo/content";
+
+type GuideSection = {
+  id: string;
+  title: string;
+  text: string;
+  links?: { href: string; label: string; download?: boolean }[];
+};
 
 /** One public content source for visible sections, metadata and structured data. */
 export const getLandingContent = cache(async (locale: AppLocale, id: ConversionPageId) => {
@@ -16,7 +24,7 @@ export const getLandingContent = cache(async (locale: AppLocale, id: ConversionP
   ]);
   const page = conversionPages.find((item) => item.id === id)!;
   const bank = page.path.startsWith("/banks/") ? p("bank") : null;
-  let guides = bank
+  let guides: GuideSection[] = bank
     ? [
         { id: "availability", title: t("availabilityTitle", { bank }), text: p("availability") },
         { id: "download", title: t("bankDownloadTitle", { bank }), text: p("download") },
@@ -34,6 +42,9 @@ export const getLandingContent = cache(async (locale: AppLocale, id: ConversionP
       id: section,
       title: p(`${section}Title`),
       text: p(section),
+      links: section === "preparation" && p.has("preparationLinks")
+        ? p.raw("preparationLinks") as GuideSection["links"]
+        : undefined,
     }));
     stepsTitle = p("stepsTitle");
     steps = (["upload", "review", "download"] as const).map((step) => ({
@@ -94,7 +105,7 @@ export const getLandingContent = cache(async (locale: AppLocale, id: ConversionP
       ];
   const intro = p("intro", { anonymousPages: freeQuotaConfig.anonymous.pages, authenticatedPages: freeQuotaConfig.authenticated.pages });
   return {
-    page,
+    page: { ...page, checkedOn: getPublicContentCheckedOn(page, locale) },
     bank,
     label: p("label"),
     title: p("title"),

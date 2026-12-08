@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { createFormatter, createTranslator } from "next-intl";
 
+import sitemap from "@/app/sitemap";
 import { brandConfig } from "@/config/brand";
 import { conversionLimits } from "@/config/conversion";
 import { editorialPages } from "@/config/editorial-pages";
@@ -68,5 +69,34 @@ test("public content resolves translated facts and links in every supported lang
     const format = createFormatter({ locale });
     const price = format.number(subscriptionConfig.standard.monthlyPrice, { style: "currency", currency: "USD", currencyDisplay: "code" });
     assert.ok(t("Comparison.statementxl.pricing", { price, pages: format.number(subscriptionConfig.standard.pages) }).includes(price));
+  }
+});
+
+test("priority conversion pages keep localized sitemap dates and crawlable sample destinations", () => {
+  const entries = new Map(sitemap().map((entry) => [entry.url, entry]));
+  assert.equal(entries.size, publicPaths.length * routing.locales.length);
+
+  for (const id of ["pdf", "csv", "scanned"] as const) {
+    const page = publicContentPages.find((item) => item.id === id)!;
+    const { languages } = getLocalizedAlternates(page.path);
+    for (const locale of routing.locales) {
+      const entry = entries.get(getLocalizedAlternates(page.path, locale).canonical);
+      assert.deepEqual(entry?.alternates?.languages, languages);
+      assert.equal(entry?.lastModified, locale === "en" ? "2026-12-08" : page.checkedOn);
+    }
+  }
+
+  const { Landing } = JSON.parse(readFileSync(new URL("../messages/en.json", import.meta.url), "utf8"));
+  for (const id of ["pdf", "csv"] as const) {
+    const links: { href: string; download?: boolean }[] = Landing.pages[id].preparationLinks;
+    assert.ok(links.some((link) => link.download), id);
+    assert.ok(links.some((link) => !link.download), id);
+    for (const { href, download } of links) {
+      if (download) {
+        assert.ok(existsSync(new URL(`../public${href}`, import.meta.url)), href);
+      } else {
+        assert.ok(publicPaths.includes(href as (typeof publicPaths)[number]), href);
+      }
+    }
   }
 });

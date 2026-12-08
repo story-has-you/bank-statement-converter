@@ -57,6 +57,17 @@ export async function QuickbooksGuide({ content, guide }: { content: LandingCont
           <h2 id="quickbooks-before-import-title" className="text-xl font-semibold">
             {guide.beforeImportTitle}
           </h2>
+          {t.has("beforeImport.convert") && (
+            <p className="text-sm leading-7 text-muted-foreground">
+              {t.rich("beforeImport.convert", {
+                csv: (chunks) => (
+                  <Link href="/pdf-bank-statement-to-csv" className="underline underline-offset-4">
+                    {chunks}
+                  </Link>
+                ),
+              })}
+            </p>
+          )}
           <p className="text-sm leading-7 text-muted-foreground">
             {t.rich("beforeImport.balance", {
               checker: (chunks) => (

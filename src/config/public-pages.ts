@@ -1,5 +1,6 @@
 import { conversionPages } from "@/config/conversion-pages";
 import { editorialPages } from "@/config/editorial-pages";
+import type { AppLocale } from "@/i18n/routing";
 
 export const publicContentPages = [
   ...conversionPages.map((page) => ({ ...page, messageKey: `Landing.pages.${page.id}.label` as const })),
@@ -8,3 +9,15 @@ export const publicContentPages = [
 ];
 
 export const publicPaths = ["/", "/terms", "/privacy", ...publicContentPages.map((page) => page.path)];
+
+type PublicContentPage = (typeof publicContentPages)[number];
+
+const localizedReviewDates: Partial<Record<PublicContentPage["id"], Partial<Record<AppLocale, string>>>> = {
+  pdf: { en: "2026-12-08" },
+  csv: { en: "2026-12-08" },
+  scanned: { en: "2026-12-08" },
+};
+
+export function getPublicContentCheckedOn(page: Pick<PublicContentPage, "id" | "checkedOn">, locale: AppLocale): string {
+  return localizedReviewDates[page.id]?.[locale] ?? page.checkedOn;
+}

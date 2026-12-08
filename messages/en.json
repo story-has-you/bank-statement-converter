@@ -757,12 +757,17 @@
       "pdf": {
         "label": "Bank Statement PDF to Excel Converter",
         "title": "Convert a Bank Statement PDF to Excel",
-        "intro": "Convert a bank statement PDF to Excel for bookkeeping and transaction review. Check deposits, withdrawals and descriptions against the source, then download a worksheet for each logical table. Free daily access includes {anonymousPages} page without signing in or {authenticatedPages} pages when signed in.",
-        "metaDescription": "Convert a text-based bank statement PDF to Excel in your browser. Review deposits, withdrawals and balances, then download worksheets with source references.",
+        "intro": "StatementXL converts a text-based bank statement PDF to Excel in your browser. The workbook has one worksheet per logical table and keeps the review status and PDF source location for each row. Convert {anonymousPages} page per day without signing in or {authenticatedPages} pages per day with a free account.",
+        "metaDescription": "Convert a text-based bank statement PDF to Excel in your browser. Download one worksheet per table with transaction amounts, review status and source rows.",
         "requirementsTitle": "Use a text PDF for regular conversion",
         "requirements": "Choose the original statement from online banking rather than printing and scanning it. Regular parsing runs in your browser; scanned statements require an eligible plan and active AI selection.",
-        "preparationTitle": "Keep statement periods and accounts separate",
-        "preparation": "Check the account, currency and statement dates before starting. Keep the original PDF with the exported workbook so a bookkeeper can trace uncertain rows.",
+        "preparationTitle": "Compare the sample PDF and Excel workbook",
+        "preparation": "Use the Source page and Row on page columns in the sample workbook to find a transaction in the PDF. Compare its amount and balance, and check the review status and notes. Keep the original PDF with your own export so you can trace discrepancies.",
+        "preparationLinks": [
+          { "href": "/samples/demo-statement.pdf", "label": "Download sample PDF", "download": true },
+          { "href": "/samples/demo-statement-en.xlsx", "label": "Download sample Excel workbook", "download": true },
+          { "href": "/research/bank-statement-parsing-benchmark", "label": "Read the parsing report for two public text samples" }
+        ],
         "limitationsTitle": "A workbook is a review copy",
         "limitations": "Excel output is not a certified bank statement or an accounting integration. Review every table before use; the service does not generate QBO files or connect to QuickBooks.",
         "stepsTitle": "PDF to Excel, with a review step",
@@ -784,7 +789,7 @@
           {
             "id": "native",
             "question": "How do I convert a bank statement to Excel?",
-            "answer": "If only a PDF is available, select the statement, review the extracted transactions against the original and download Excel. Use the bank’s own Excel or CSV export first if it covers the dates and fields you need."
+            "answer": "Choose a text-based PDF, review the extracted transactions against the original and download Excel. Each logical table gets a worksheet with review status and source locations. Use the bank’s own Excel export if it covers the dates and fields you need."
           },
           {
             "id": "qbo",
@@ -794,14 +799,18 @@
         ]
       },
       "csv": {
-        "label": "Bank statement PDF to CSV",
-        "title": "Convert bank statement transactions to CSV",
-        "intro": "Need transaction rows rather than a formatted workbook? Convert a PDF, review it, then choose CSV from the result downloads. Each logical table gets its own file, including the original columns, review notes and source positions. Free daily access includes {anonymousPages} page without signing in or {authenticatedPages} pages when signed in.",
-        "metaDescription": "Convert bank statement PDFs to CSV, one file per logical table. Check dates, payment signs and source rows, then prepare an accounting import copy.",
+        "label": "Bank Statement PDF to CSV Converter",
+        "title": "Convert a Bank Statement PDF to CSV",
+        "intro": "StatementXL converts a text-based bank statement PDF in your browser and exports one CSV per logical table. Review the transactions against the PDF before downloading. Each CSV includes review notes and source positions. Convert {anonymousPages} page per day without signing in or {authenticatedPages} pages per day with a free account.",
+        "metaDescription": "Convert a bank statement PDF to CSV in your browser. Download one CSV per table, check a sample export and prepare a separate copy for accounting import.",
         "requirementsTitle": "Choose CSV for a row-based handoff",
         "requirements": "CSV downloads use the same reviewed result as Excel. The file includes review and source fields; it is not a ready-made QuickBooks or Xero import.",
-        "preparationTitle": "Check dates and amount direction",
-        "preparation": "Before importing, make a copy with only your target columns. Check month/day order and payment signs in the target software’s preview; keep the full export for reference.",
+        "preparationTitle": "Check the sample CSV before importing",
+        "preparation": "The sample shows Date, Description, Amount and Balance. For example, Store purchase has an Amount of -12.34. Check its Status, Review notes, Source page and Row on page against the PDF. For import, keep the full export and make a separate copy with the target software’s columns. Check date order, payment signs and column mapping in the import preview.",
+        "preparationLinks": [
+          { "href": "/samples/demo-statement-en.csv", "label": "Download sample bank statement CSV", "download": true },
+          { "href": "/guides/bank-statement-to-quickbooks", "label": "Prepare a CSV for QuickBooks Online" }
+        ],
         "limitationsTitle": "Separate tables stay separate",
         "limitations": "Each logical table produces a CSV. Do not combine accounts or currencies blindly. CSV contains text and may be reformatted by spreadsheet software; use Excel when you want worksheets.",
         "stepsTitle": "Extract, check, download CSV",
@@ -866,9 +875,9 @@
         "metaDescription": "Prepare Wells Fargo statement PDFs for Excel conversion. Check account-specific document availability and review transactions before export."
       },
       "scanned": {
-        "label": "Bank statement OCR for scanned PDFs",
-        "title": "Turn a scanned bank statement into reviewable rows",
-        "intro": "A scan has no selectable transaction text. Professional and Business users can choose Qwen AI to attempt extraction, then compare the output with the page images before downloading Excel or CSV.",
+        "label": "Scanned Bank Statement to Excel with OCR",
+        "title": "Convert a Scanned Bank Statement to Excel",
+        "intro": "To extract transactions from an image-only bank statement PDF, choose optional AI on a Professional or Business plan with available quota. StatementXL sends the complete PDF and its filename to Qwen AI Platform for OCR. Compare the dates, amounts and balances with the original images before downloading Excel or CSV.",
         "planNote": "Scanned PDFs require Professional or Business and available page quota. Anonymous, free and Standard access requires a text layer. Use the plan comparison below to choose the appropriate parsing capability.",
         "planCta": "Optional AI parsing; can try scanned PDFs",
         "requirementsTitle": "Check whether OCR is needed",
@@ -885,14 +894,14 @@
           },
           "review": {
             "title": "Compare with the page images",
-            "text": "Check every transaction, especially faint digits, payment signs and wrapped descriptions. Risk labels do not replace source review."
+            "text": "Compare dates, incoming and outgoing amounts, and available opening and closing balances with the original images. Check faint digits, payment signs and wrapped descriptions."
           },
           "download": {
             "title": "Save the reviewed output",
             "text": "Download Excel or CSV and retain the original scan. StatementXL does not provide permanent file history."
           }
         },
-        "metaDescription": "Scanned bank statement OCR through optional Qwen AI on eligible plans. Review dates, amounts and balances before downloading Excel or CSV.",
+        "metaDescription": "Convert a scanned bank statement PDF to Excel or CSV with optional OCR on Professional or Business. Compare dates, amounts and balances with the original.",
         "faq": [
           {
             "id": "accuracy",
@@ -1036,6 +1045,7 @@
         },
         "beforeImport": {
           "title": "Before you import",
+          "convert": "If you only have a text-based PDF, <csv>convert the bank statement PDF to CSV</csv> first and keep the full export for review.",
           "balance": "Check your opening and closing balances with the <checker>balance checker</checker>.",
           "scanned": "Working from a scan? Read the <scanned>scanned statement guide</scanned>. Scanned PDF parsing requires Professional or Business."
         },
@@ -1100,7 +1110,11 @@
           },
           {
             "title": "When StatementXL is a better fit",
-            "text": "Choose StatementXL for one PDF, row-by-row review and downloadable Excel or CSV. Local parsing runs in your browser: no PDF or transactions are uploaded, and only the page count is sent to deduct quota after success. Row risk reasons and source locations help review uncertain results. Optional AI requires Professional or Business and sends the complete PDF and filename to Qwen AI Platform. There is no QBO export, batch intake, public extraction API or accounting connection."
+            "text": "Choose StatementXL for one PDF, row-by-row review and downloadable Excel or CSV. Local parsing runs in your browser: no PDF or transactions are uploaded, and only the page count is sent to deduct quota after success. Row risk reasons and source locations help review uncertain results. Optional AI requires Professional or Business and sends the complete PDF and filename to Qwen AI Platform. There is no QBO export, batch intake, public extraction API or accounting connection.",
+            "links": [
+              { "href": "/pdf-bank-statement-to-excel", "label": "Convert a bank statement PDF to Excel" },
+              { "href": "/pdf-bank-statement-to-csv", "label": "Convert a bank statement PDF to CSV" }
+            ]
           },
           {
             "title": "Compare billing and the cost of review",
@@ -1145,7 +1159,11 @@
           },
           {
             "title": "Review a single PDF in StatementXL",
-            "text": "For a text-based PDF, select the file in your browser, compare flagged rows with the source, and download Excel or CSV. The sample above includes dates, descriptions, amounts and balances from a synthetic PDF. Try an allowed representative statement before moving your monthly workflow."
+            "text": "For a text-based PDF, select the file in your browser, compare flagged rows with the source, and download Excel or CSV. The sample above includes dates, descriptions, amounts and balances from a synthetic PDF. Try an allowed representative statement before moving your monthly workflow.",
+            "links": [
+              { "href": "/pdf-bank-statement-to-excel", "label": "Convert a bank statement PDF to Excel" },
+              { "href": "/pdf-bank-statement-to-csv", "label": "Convert a bank statement PDF to CSV" }
+            ]
           },
           {
             "title": "Check batch processing and connected workflows",
