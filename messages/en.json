@@ -1102,7 +1102,7 @@
     "pages": {
       "docuclipper": {
         "title": "StatementXL vs DocuClipper for bank statement conversion",
-        "intro": "Review a single statement PDF and download Excel or CSV with StatementXL’s browser parser. Choose DocuClipper if your work requires batches, QBO output, or a direct QuickBooks Online or Xero connection. The comparison uses published product information.",
+        "intro": "DocuClipper processes uploaded bank statements in the cloud and offers batch processing, QBO exports, and QuickBooks Online and Xero integrations. With StatementXL’s standard browser parser, you can review one PDF at a time and download Excel or CSV without uploading the statement. This comparison uses published product information.",
         "sections": [
           {
             "title": "When DocuClipper is a better fit",
@@ -1118,7 +1118,7 @@
           },
           {
             "title": "Compare billing and the cost of review",
-            "text": "Both products publish page-based plans, but their included features and limits differ. StatementXL separates local parsing from optional AI by tier. DocuClipper says its trial allows inspection of extracted transactions, with an upgrade required to export or sync. Compare the plan needed for your actual files and handoff, including manual corrections. Use the current official pricing rather than assuming a trial includes a usable export."
+            "text": "Both products offer paid plans with page allowances. StatementXL separates local parsing from optional AI by tier. DocuClipper’s trial lets you review every extracted transaction and export a sample. Budget for full exports and the time it takes to check and correct the results before importing them."
           },
           {
             "title": "Test your actual handoff",
@@ -1126,6 +1126,10 @@
           }
         ],
         "faq": [
+          {
+            "question": "Is DocuClipper legit?",
+            "answer": "Yes. DocuClipper is a commercial bank statement converter with public pricing, security documentation, and a privacy policy. DocuClipper says it has undergone a SOC 2 Type II audit and makes the report available to customers under an NDA. If you handle client statements, check the report and confirm the applicable retention terms before uploading files."
+          },
           {
             "question": "Does StatementXL replace every DocuClipper workflow?",
             "answer": "No. It is a narrower option for reviewing and exporting one statement PDF at a time. DocuClipper’s advertised document coverage, batch processing and integrations may suit a different workload."
@@ -1136,18 +1140,18 @@
           },
           {
             "question": "Are PDFs uploaded for processing?",
-            "answer": "StatementXL standard parsing runs in your browser without uploading the PDF or transactions; only page usage is reported after success. If you actively choose AI, the full PDF and filename are sent to Qwen. DocuClipper processes uploaded files in the cloud; check its official privacy and retention terms."
+            "answer": "StatementXL’s standard parser runs in your browser without uploading your PDF or transactions. It reports page usage after a successful conversion. If you choose AI, StatementXL sends the full PDF and filename to Qwen. DocuClipper processes uploads in the cloud. Its privacy policy says it keeps uploads and extracted data for 30 days from upload on free and trial accounts, for the life of an active paid subscription, and for 90 days after a cancelled paid subscription ends, unless your agreement sets a different period."
           },
           {
             "question": "Does the DocuClipper free trial include exports?",
-            "answer": "Its official pricing page says the trial lets you inspect extracted transactions, while exporting or syncing requires an upgrade. Check the current terms before starting. StatementXL’s free daily quota supports local parsing and downloading reviewed results."
+            "answer": "Yes. DocuClipper’s trial documentation says you can review all extracted transactions and export a sample of up to 10 transactions per account across all jobs. Full exports require a subscription or purchased pages. StatementXL’s free daily quota includes local parsing and downloading your reviewed results."
           },
           {
             "question": "Which converter is more accurate?",
             "answer": "We have not run a controlled head-to-head test. Compare the same permitted sample against its PDF: transaction count, dates, amount direction, descriptions and balances. Matching totals alone do not prove that every transaction is correct."
           }
         ],
-        "metaDescription": "Compare StatementXL and DocuClipper for bank statement conversion, including local review, batch processing, Excel, CSV and QBO exports, and page-based pricing."
+        "metaDescription": "Compare DocuClipper and StatementXL for bank statement conversion. Check where PDFs are processed, how long uploads are kept, and what the free trial exports."
       },
       "alternatives": {
         "title": "DocuClipper alternatives for bank statement conversion",
@@ -1480,7 +1484,7 @@
           },
           {
             "title": "Best for batch processing and QBO handoffs: consider DocuClipper",
-            "text": "DocuClipper advertises batch processing, Excel, CSV and QBO exports, plus QuickBooks Online and Xero integrations. Its pricing page says all paid plans include API access. These capabilities can suit multiple files or a handoff that requires accounting-specific formats. Plans are page-based; confirm your document volume and required features on the official page. The advertised trial lets you inspect extracted transactions, while exporting or syncing requires an upgrade."
+            "text": "DocuClipper advertises batch processing, Excel, CSV and QBO exports, plus QuickBooks Online and Xero integrations. Its pricing page says all paid plans include API access. These capabilities can suit multiple files or a handoff that requires accounting-specific formats. Plans are page-based; confirm your document volume and required features on the official page. The trial lets you inspect extracted transactions and export a limited sample."
           },
           {
             "title": "Best for connected document workflows: consider Nanonets",
@@ -1716,7 +1720,7 @@
       "workflow": "Financial documents, batch processing and broader intake.",
       "exports": "Bank statement exports include Excel, CSV and QBO.",
       "integration": "Official pricing lists QuickBooks Online, Xero and API access in paid web plans. The separate API-only plan excludes web exports and accounting integrations.",
-      "pricing": "Page-based plans; the advertised trial requires an upgrade to export or sync. Check current terms.",
+      "pricing": "Page-based plans. The trial includes a sample export of up to 10 transactions per account.",
       "processing": "Uploaded files are processed in the cloud on AWS. Check the official security and retention terms.",
       "review": "Official documentation describes checks against printed opening and closing balances and flags statements that do not reconcile."
     },

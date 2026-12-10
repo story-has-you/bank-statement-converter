@@ -18,7 +18,12 @@ export const editorialPages = [
     path: "/compare/statementxl-vs-docuclipper",
     kind: "comparison",
     checkedOn: "2026-11-09",
-    sources: ["https://www.docuclipper.com/pricing/", "https://www.docuclipper.com/security/"],
+    sources: [
+      "https://www.docuclipper.com/pricing/",
+      "https://www.docuclipper.com/security/",
+      "https://www.docuclipper.com/legal/privacy/",
+      "https://www.docuclipper.com/docs/docuclipper-free-trial/",
+    ],
   },
   {
     id: "alternatives",

@@ -16,6 +16,7 @@ const localizedReviewDates: Partial<Record<PublicContentPage["id"], Partial<Reco
   pdf: { en: "2026-12-08" },
   csv: { en: "2026-12-08" },
   scanned: { en: "2026-12-08" },
+  docuclipper: { en: "2026-12-10" },
 };
 
 export function getPublicContentCheckedOn(page: Pick<PublicContentPage, "id" | "checkedOn">, locale: AppLocale): string {

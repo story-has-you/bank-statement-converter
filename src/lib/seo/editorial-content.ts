@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { findEditorialPage } from "@/config/editorial-pages";
+import { getPublicContentCheckedOn } from "@/config/public-pages";
 import { getLocalizedAlternates } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 import { brandConfig } from "@/config/brand";
@@ -35,7 +36,7 @@ export async function getEditorialContent(params: EditorialParams) {
   // next-intl cannot infer ICU arguments for message keys inside JSON arrays.
   const formatBody = t as unknown as (key: `sections.${number}.text` | `faq.${number}.answer`, values: Record<string, string | number>) => string;
   return {
-    page,
+    page: { ...page, checkedOn: getPublicContentCheckedOn(page, locale) },
     locale,
     title: t("title"),
     intro: t("intro"),
